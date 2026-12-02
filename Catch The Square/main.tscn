@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bwbrhcmqf57o7"]
+
+[ext_resource type="Script" uid="uid://d114ep8huvjhc" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Script" uid="uid://qwbdq5we48r8" path="res://player.gd" id="2_1bvp3"]
+[ext_resource type="Script" uid="uid://b0yuor6psdbrh" path="res://target.gd" id="3_lquwl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6kx2h"]
+size = Vector2(80, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l8nnn"]
+size = Vector2(30, 30)
+
+[node name="Main" type="Node2D" unique_id=1708046515]
+script = ExtResource("1_h2yge")
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=1151087250]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Player" type="Area2D" parent="." unique_id=1355848888]
+script = ExtResource("2_1bvp3")
+
+[node name="ColorRect" type="ColorRect" parent="Player" unique_id=575726603]
+offset_left = 58.0
+offset_top = 623.0
+offset_right = 138.0
+offset_bottom = 643.0
+color = Color(0.03137255, 0.007843138, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1086263164]
+position = Vector2(98, 633)
+shape = SubResource("RectangleShape2D_6kx2h")
+
+[node name="Target" type="Area2D" parent="." unique_id=29134430]
+script = ExtResource("3_lquwl")
+
+[node name="ColorRect" type="ColorRect" parent="Target" unique_id=996416517]
+offset_right = 30.0
+offset_bottom = 30.0
+color = Color(1, 0.043137256, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Target" unique_id=889212633]
+position = Vector2(15, 15)
+shape = SubResource("RectangleShape2D_l8nnn")
+
+[connection signal="area_entered" from="Target" to="." method="_on_target_area_entered"]
