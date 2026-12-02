@@ -53,9 +53,12 @@ Main (Node2D) - main.gd
 ## Εκτέλεση
 
 1. Εγκατέστησε την **Godot Engine 4.7** (ή συμβατή έκδοση 4.x).
-2. Κάνε clone ή κατέβασε το αποθετήριο:
+2. Κάνε clone **μόνο** τον φάκελο αυτού του παιχνιδιού (χωρίς να κατέβει όλο το repository):
    ```bash
-   git clone <URL-του-repository>
+   git clone --filter=blob:none --no-checkout --depth=1 https://github.com/SynergOps/Godot.git
+   cd Godot
+   git sparse-checkout set --no-cone "/Catch The Square/**"
+   git checkout
    ```
-3. Άνοιξε την Godot, επίλεξε **Import** και διάλεξε το αρχείο `project.godot`.
+3. Άνοιξε την Godot, επίλεξε **Import** και διάλεξε το αρχείο `Catch The Square/project.godot`.
 4. Πάτησε **F5** (ή το κουμπί **Play**) για να ξεκινήσει το παιχνίδι.
