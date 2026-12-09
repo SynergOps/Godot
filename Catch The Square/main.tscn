@@ -21,14 +21,14 @@ offset_bottom = 23.0
 script = ExtResource("2_1bvp3")
 
 [node name="ColorRect" type="ColorRect" parent="Player" unique_id=575726603]
-offset_left = 58.0
-offset_top = 623.0
-offset_right = 138.0
-offset_bottom = 643.0
+offset_top = 624.0
+offset_right = 80.0
+offset_bottom = 644.0
 color = Color(0.03137255, 0.007843138, 1, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1086263164]
-position = Vector2(98, 633)
+position = Vector2(40, 634)
 shape = SubResource("RectangleShape2D_6kx2h")
 
 [node name="Target" type="Area2D" parent="." unique_id=29134430]
